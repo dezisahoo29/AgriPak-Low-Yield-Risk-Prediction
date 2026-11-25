@@ -116,19 +116,19 @@ Note: Correlation alone cannot establish whether a feature causes data leakage. 
 AgriPak-Low-Yield-Risk-Prediction/
 │
 ├── data/
-│   ├── crop_data.csv
-│   ├── train.csv
-│   └── test.csv
+│   └── .gitkeep
+│
+├── notebooks/
+│   └── .gitkeep
 │
 ├── src/
 │   ├── preprocess.py
 │   ├── train_baseline.py
 │   └── leakage_check.py
 │
-├── notebooks/
-│
 ├── README.md
 ├── LICENSE
+├── requirements.txt
 └── .gitignore
 ```
 
