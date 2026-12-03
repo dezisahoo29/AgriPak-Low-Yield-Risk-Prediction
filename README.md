@@ -180,3 +180,49 @@ The model achieved 91.87% accuracy and an F1-score of 88.32% on the test dataset
 Feature correlation screening did not identify any feature with an absolute correlation above 0.90.
 
 This project establishes a reproducible baseline for further agricultural risk prediction experiments.
+
+
+## Week 2 – Model Comparison Using Cross-Validation
+
+### Objective
+The objective was to compare five machine learning models using Stratified 5-Fold Cross-Validation and select the most suitable model for low-yield risk prediction.
+
+### Models Evaluated
+1. Logistic Regression
+2. Decision Tree
+3. Random Forest
+4. Gradient Boosting
+5. Support Vector Machine (SVM)
+
+### Cross-Validation and Test Results
+
+| Model | CV Accuracy (Mean ± Std) | CV Precision (Mean ± Std) | CV Recall (Mean ± Std) | CV F1 (Mean ± Std) | Test Accuracy | Test Precision | Test Recall | Test F1 |
+|---|---|---|---|---|---:|---:|---:|---:|
+| Logistic Regression | 0.9208 ± 0.0025 | 0.8935 ± 0.0033 | 0.8785 ± 0.0073 | 0.8859 ± 0.0039 | 0.9187 | 0.8884 | 0.8780 | 0.8832 |
+| Decision Tree | 0.8825 ± 0.0042 | 0.8294 ± 0.0043 | 0.8363 ± 0.0119 | 0.8328 ± 0.0068 | 0.8814 | 0.8245 | 0.8400 | 0.8322 |
+| Random Forest | 0.9147 ± 0.0029 | 0.8902 ± 0.0034 | 0.8629 ± 0.0095 | 0.8763 ± 0.0048 | 0.9155 | 0.8908 | 0.8646 | 0.8775 |
+| Gradient Boosting | 0.9193 ± 0.0024 | 0.8886 ± 0.0062 | 0.8799 ± 0.0070 | 0.8842 ± 0.0034 | 0.9183 | 0.8872 | 0.8783 | 0.8827 |
+| Support Vector Machine | 0.9210 ± 0.0026 | 0.8948 ± 0.0035 | 0.8774 ± 0.0075 | 0.8860 ± 0.0041 | 0.9194 | 0.8909 | 0.8771 | 0.8840 |
+
+### Selected Project Model: Gradient Boosting
+
+Gradient Boosting was selected because recall is particularly important for low-yield risk prediction. Missing a field that genuinely has low-yield risk could lead to financial losses for the farm.
+
+Gradient Boosting achieved:
+- Cross-validation recall: 87.99%
+- Test recall: 87.83%
+- Cross-validation F1-score: 88.42%
+- Test F1-score: 88.27%
+- Test accuracy: 91.83%
+
+Although Support Vector Machine achieved the highest cross-validation F1-score (88.60%), Gradient Boosting achieved the highest cross-validation recall (87.99%). Therefore, Gradient Boosting is selected based on the priority of identifying more genuinely at-risk fields.
+
+### Cross-Validation vs Test Performance
+
+The cross-validation and test results are close for all five models. Gradient Boosting achieved 91.93% cross-validation accuracy and 91.83% test accuracy. This indicates consistent performance without a strong disagreement between the two evaluations.
+
+### Results File
+
+The complete comparison table is saved at:
+
+`results/model_comparison.csv`
