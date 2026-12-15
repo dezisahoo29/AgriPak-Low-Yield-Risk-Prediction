@@ -5,3 +5,7 @@ venv/
 .env
 data/*.csv
 !data/.gitkeep
+# Large backup model files
+results/best_energy_baseline.joblib
+results/pca_models.joblib
+.ipynb_checkpoints/

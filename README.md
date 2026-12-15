@@ -226,3 +226,174 @@ The cross-validation and test results are close for all five models. Gradient Bo
 The complete comparison table is saved at:
 
 `results/model_comparison.csv`
+
+## Week 3 – Steel Industry Energy Consumption Prediction
+
+### Objective
+
+The objective of this task was to predict industrial energy consumption using Machine Learning, apply Principal Component Analysis (PCA) for dimensionality reduction, and develop an interactive Flask dashboard.
+
+### Dataset Information
+
+- Dataset: Steel Industry Energy Consumption
+- Original records: 35,040
+- Original columns: 11
+- Target variable: `Usage_kWh`
+- Dataset period: January 2018 – December 2018
+
+### Data Preprocessing
+
+The following preprocessing operations were performed:
+
+- Converted the date column into datetime format.
+- Extracted hour, day of week, month, and weekend information.
+- Created a Power Factor Ratio feature.
+- Removed the original date column and redundant date-related columns.
+- Removed `CO2(tCO2)` because of its strong correlation with the target, to avoid potential target leakage.
+- Applied One-Hot Encoding to categorical features.
+- Applied Standard Scaling to numerical features.
+- Used an 80:20 train-test split with random state 42.
+
+The processed dataset contains 35,040 records and 12 columns, including the target.
+
+### Baseline Regression Models
+
+Four regression algorithms were evaluated:
+
+1. Linear Regression
+2. Ridge Regression
+3. Decision Tree Regressor
+4. Random Forest Regressor
+
+Models were compared using 5-Fold Cross-Validation RMSE and test-set MAE, RMSE, and R².
+
+### Baseline Model Results
+
+| Model | CV Mean RMSE | Test MAE | Test RMSE | Test R² |
+|---|---:|---:|---:|---:|
+| Linear Regression | 7.894334 | 5.621509 | 8.012634 | 0.943520 |
+| Ridge Regression | 7.894400 | 5.617230 | 8.012871 | 0.943516 |
+| Decision Tree | 1.462677 | 0.514429 | 1.260189 | 0.998603 |
+| Random Forest | 0.900843 | 0.260637 | 0.763194 | 0.999488 |
+
+### Selected Baseline Model: Random Forest
+
+Random Forest was selected because it achieved the lowest cross-validation RMSE and the best test-set performance.
+
+- CV Mean RMSE: 0.900843
+- Test MAE: 0.260637
+- Test RMSE: 0.763194
+- Test R²: 0.999488
+
+### Principal Component Analysis (PCA)
+
+PCA was applied after preprocessing and standardizing the transformed features.
+
+- Total transformed features: 19
+- Variance explained by first 3 components: 49.65%
+- Components required to retain at least 95% variance: 11
+- Variance explained by 11 components: 95.59%
+
+The analysis included:
+- Scree plot
+- Cumulative explained variance plot
+- PCA loading heatmap
+
+### PCA Model Comparison
+
+The selected Random Forest model was evaluated using the original features and PCA-transformed features.
+
+| Model | Components | RMSE | R² Score |
+|---|---:|---:|---:|
+| Original Random Forest | 19 | 0.763194 | 0.999488 |
+| Random Forest – 3 PCA | 3 | 8.491298 | 0.936570 |
+| Random Forest – 95% PCA | 11 | 4.661849 | 0.980881 |
+
+### PCA Conclusion
+
+The original Random Forest model achieved the best predictive performance.
+
+PCA reduced the feature dimensions from 19 to 3 or 11, but increased prediction error. The 11-component model retained 95.59% of the variance and provided a useful dimensionality reduction.
+
+The original model is recommended when prediction accuracy is the highest priority. The 11-component PCA model may be considered when reducing input dimensions is more important.
+
+### Flask Dashboard
+
+An interactive web application was developed using Flask.
+
+The application includes three main pages:
+
+- Home (`/`) – Project introduction.
+- Dashboard (`/dashboard`) – Energy consumption visualizations.
+- Prediction (`/predict`) – Energy consumption prediction using user inputs.
+
+### Dashboard Visualizations
+
+The dashboard displays:
+
+1. Hourly Energy Consumption
+2. Energy Consumption by Load Type
+3. Feature Correlation Heatmap
+
+### Prediction System
+
+Users can enter industrial parameters through a web form to obtain predicted energy consumption in kWh.
+
+The application loads the saved Random Forest model pipeline using Joblib and performs predictions through Flask.
+
+### Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- Flask
+- HTML and CSS
+- Joblib
+- PCA
+
+### How to Run the Flask Application
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+python app.py
+```
+
+Open the following address in your browser:
+
+```text
+http://127.0.0.1:5000/
+```
+
+Dashboard:
+
+```text
+http://127.0.0.1:5000/dashboard
+```
+
+Prediction:
+
+```text
+http://127.0.0.1:5000/predict
+```
+
+### Deployment
+
+Deployment status: Pending.
+
+The live application URL and three live prediction test results will be added after deployment.
+
+### Task 3 Conclusion
+
+This task involved developing a complete machine learning workflow for industrial energy consumption prediction, including data preprocessing, regression model comparison, PCA-based dimensionality reduction, visualization, and Flask application development.
+
+The original Random Forest model achieved an RMSE of 0.763194 and an R² score of 0.999488, making it the best-performing model in the experiment.

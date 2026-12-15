@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            color: #1e293b;
+        }
+        
+        nav {
+            background: #14213d;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav h2,
+        nav a {
+            color: white;
+        }
+        
+        nav a {
+            text-decoration: none;
+            margin-left: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #14213d, #2563a6);
+            color: white;
+            padding: 35px 8%;
+        }
+        
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #16a085;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #12806a;
+        }
+        
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #e0f2fe;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fee2e2;
+            color: #991b1b;
+            border-radius: 8px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #14213d;
+            color: white;
+        }
+        
+        @media(max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>Energy Analytics</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/predict">Prediction</a>
+        </div>
+    </nav>
+
+    <section class="header">
+        <h1>Energy Consumption Prediction</h1>
+        <p>Enter industrial parameters to predict energy consumption.</p>
+    </section>
+
+    <div class="container">
+
+        <h2>Enter Input Details</h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Date</label>
+                    <input type="date" name="date" min="2018-01-01" max="2018-12-31" required>
+                </div>
+
+                <div>
+                    <label>Time</label>
+                    <input type="time" name="time" required>
+                </div>
+
+                <div>
+                    <label>Lagging Reactive Power (kVarh)</label>
+                    <input type="number" step="any" name="lagging_reactive" min="0" required>
+                </div>
+
+                <div>
+                    <label>Leading Reactive Power (kVarh)</label>
+                    <input type="number" step="any" name="leading_reactive" min="0" required>
+                </div>
+
+                <div>
+                    <label>Lagging Power Factor (%)</label>
+                    <input type="number" step="any" name="lagging_pf" min="0.01" max="100" required>
+                </div>
+
+                <div>
+                    <label>Leading Power Factor (%)</label>
+                    <input type="number" step="any" name="leading_pf" min="0" max="100" required>
+                </div>
+
+                <div>
+                    <label>Load Type</label>
+
+                    <select name="load_type" required>
+                    <option value="">Select Load Type</option>
+                    <option value="Light_Load">Light Load</option>
+                    <option value="Medium_Load">Medium Load</option>
+                    <option value="Maximum_Load">Maximum Load</option>
+                </select>
+                </div>
+
+            </div>
+
+            <button type="submit">
+            Predict Energy Consumption
+        </button>
+
+        </form>
+
+        {% if prediction is not none %}
+        <div class="result">
+            <h2>Prediction Result</h2>
+            <h1>{{ prediction }} kWh</h1>
+            <p>Predicted Energy Consumption</p>
+        </div>
+        {% endif %} {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+    </div>
+
+    <footer>
+        Machine Learning Internship Project | Energy Analytics
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energy Consumption Analytics</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+        
+        nav {
+            background: #14213d;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav h2 {
+            color: white;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+        
+        .hero {
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #14213d, #2563a6);
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        .buttons a {
+            display: inline-block;
+            padding: 13px 25px;
+            margin: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .primary {
+            background: white;
+            color: #14213d;
+        }
+        
+        .secondary {
+            background: #16a085;
+            color: white;
+        }
+        
+        .features {
+            padding: 55px 8%;
+            text-align: center;
+        }
+        
+        .features h2 {
+            margin-bottom: 30px;
+        }
+        
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .card {
+            background: white;
+            padding: 30px;
+            width: 280px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+        
+        .card h3 {
+            margin-bottom: 12px;
+            color: #2563a6;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 22px;
+            background: #14213d;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>Energy Analytics</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/predict">Prediction</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <h1>Steel Industry Energy Analytics</h1>
+
+        <p>
+            Analyze industrial energy consumption, explore important patterns and predict energy usage using Machine Learning and Random Forest Regression.
+        </p>
+
+        <div class="buttons">
+            <a href="/dashboard" class="primary">
+                Explore Dashboard
+            </a>
+
+            <a href="/predict" class="secondary">
+                Predict Energy Usage
+            </a>
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <h2>Project Features</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Data Analytics</h3>
+                <p>
+                    Explore energy consumption patterns through interactive visualizations.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>PCA Analysis</h3>
+                <p>
+                    Understand dimensionality reduction and explained variance using PCA.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>ML Prediction</h3>
+                <p>
+                    Predict industrial energy consumption using a trained Random Forest model.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>Machine Learning Internship Project | Energy Consumption Analytics</p>
+    </footer>
+
+</body>
+
+</html>

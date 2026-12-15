@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Energy Analytics Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+        
+        nav {
+            background: #14213d;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav h2,
+        nav a {
+            color: white;
+        }
+        
+        nav a {
+            text-decoration: none;
+            margin-left: 25px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #14213d, #2563a6);
+            color: white;
+            padding: 45px 8%;
+        }
+        
+        .header h1 {
+            margin-bottom: 12px;
+        }
+        
+        .container {
+            padding: 35px 8%;
+        }
+        
+        .chart-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+        
+        .chart-card h2 {
+            margin-bottom: 15px;
+            color: #14213d;
+        }
+        
+        .chart-card img {
+            width: 100%;
+            max-height: 550px;
+            object-fit: contain;
+        }
+        
+        footer {
+            background: #14213d;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        @media(max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav a {
+                margin: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>Energy Analytics</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/predict">Prediction</a>
+        </div>
+    </nav>
+
+    <section class="header">
+        <h1>Energy Consumption Dashboard</h1>
+
+        <p>
+            Explore industrial energy consumption patterns through data visualization.
+        </p>
+    </section>
+
+    <main class="container">
+
+        <div class="chart-card">
+            <h2>1. Average Energy Consumption by Hour</h2>
+
+            <img src="{{ url_for('static', filename='plots/hourly_energy.png') }}" alt="Hourly Energy Consumption Chart">
+        </div>
+
+        <div class="chart-card">
+            <h2>2. Average Energy Consumption by Load Type</h2>
+
+            <img src="{{ url_for('static', filename='plots/load_type_energy.png') }}" alt="Load Type Energy Chart">
+        </div>
+
+        <div class="chart-card">
+            <h2>3. Feature Correlation Heatmap</h2>
+
+            <img src="{{ url_for('static', filename='plots/correlation_heatmap.png') }}" alt="Feature Correlation Heatmap">
+        </div>
+
+    </main>
+
+    <footer>
+        Machine Learning Internship Project | Energy Analytics
+    </footer>
+
+</body>
+
+</html>
