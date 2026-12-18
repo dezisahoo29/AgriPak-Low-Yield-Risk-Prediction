@@ -387,10 +387,26 @@ http://127.0.0.1:5000/predict
 ```
 
 ### Deployment
+### Deployment Status: Successfully Deployed
 
-Deployment status: Pending.
+Platform: Render
 
-The live application URL and three live prediction test results will be added after deployment.
+Live Application:
+https://agri-low-yield-risk-prediction.onrender.com
+
+Deployment Status: Live
+
+Features Tested:
+- Home Page
+- Energy Analytics Dashboard
+- Energy Consumption Prediction
+- Live prediction using the deployed Random Forest model
+
+Deployment Model:
+Lightweight Random Forest Regressor (30 trees)
+
+Model Test RMSE: 0.7972
+Model Test R² Score: 0.999441
 
 ### Task 3 Conclusion
 
