@@ -392,7 +392,7 @@ http://127.0.0.1:5000/predict
 Platform: Render
 
 Live Application:
-https://agri-low-yield-risk-prediction.onrender.com
+https://agripak-low-yield-risk-prediction.onrender.com
 
 Deployment Status: Live
 
