@@ -12,7 +12,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_PATH = os.path.join(
     BASE_DIR,
     "results",
-    "best_energy_baseline_compressed.joblib"
+    "small_deployment_model.joblib"
 )
 
 # Load trained Random Forest pipeline
